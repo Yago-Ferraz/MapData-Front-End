@@ -1,17 +1,22 @@
-import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import Home from '../pages/Home';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import LoginScreen from "../pages/login/Login";
+import HomeScreen from "../pages/home/Home";
+import PrivateRoute from "./PrivateRoute";
 
-
-const AppRoutes: React.FC = () => {
+export default function AppRoutes() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Home />} />
-
+        <Route path="/" element={<LoginScreen />} />
+        <Route
+          path="/home"
+          element={
+            <PrivateRoute>
+              <HomeScreen />
+            </PrivateRoute>
+          }
+        />
       </Routes>
     </BrowserRouter>
   );
-};
-
-export default AppRoutes;
+}
